@@ -1,0 +1,17 @@
+[Unit]
+Description=Discord private study room bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=seungminlee1013
+Group=seungminlee1013
+WorkingDirectory=/home/seungminlee1013/discord-study-bot
+EnvironmentFile=/home/seungminlee1013/discord-study-bot/.env
+ExecStart=/home/seungminlee1013/discord-study-bot/.venv/bin/python /home/seungminlee1013/discord-study-bot/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
